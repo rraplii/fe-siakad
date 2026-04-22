@@ -4,6 +4,9 @@ import Dashboard from './Pages/Dashboard';
 import MahasiswaLayout from '@/Pages/Mahasiswa';
 import MahasiswaList from '@/Pages/Mahasiswa/MahasiswaList';
 import MahasiswaForm from '@/Pages/MahasiswaForm';
+import MataKuliahLayout from '@/Pages/MataKuliah';
+import MataKuliahList from '@/Pages/MataKuliah/MataKuliahList';
+import MataKuliahForm from '@/Pages/MataKuliahForm';
 
 function App() {
   return (
@@ -16,6 +19,12 @@ function App() {
             <Route index element={<MahasiswaList />} />
             <Route path="new" element={<MahasiswaForm />} />
           </Route>
+
+             <Route path="/matakuliah" element={<MataKuliahLayout />}>
+            <Route index element={<MataKuliahList />} />
+            <Route path="new" element={<MataKuliahForm />} />
+          </Route>
+
         </Routes>
       </MainLayout>
     </Router>

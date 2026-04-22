@@ -1,4 +1,5 @@
 import type { MahasiswaType } from '../types/mahasiswa'; // sesuaikan path
+import type { MataKuliahType } from '../types/MataKuliah'; // sesuaikan path
 import axios from 'axios';
 
 // Ganti URL base sesuai dengan lokasi backend kamu
@@ -25,4 +26,19 @@ export const updateMahasiswa = (nim: string, data: MahasiswaType) =>
 export const deleteMahasiswa = (nim: string) =>
   api.delete(`/mahasiswa/${nim}`);
 
+
+
+
+export const getMataKuliah = () => api.get<MataKuliahType[]>('/matakuliah');
+export const getMataKuliahByNim = (kode: string) =>
+  api.get<MataKuliahType>(`/matakuliah/${kode}`);
+
+export const createMataKuliah = (data: MataKuliahType) =>
+  api.post('/MataKuliah', data);
+
+export const updateMataKuliah = (kode: string, data: MahasiswaType) =>
+  api.put(`/MataKuliah/${kode}`, data);
+
+export const deleteMataKuliah = (kode: string) =>
+  api.delete(`/MataKuliah/${kode}`);
 
